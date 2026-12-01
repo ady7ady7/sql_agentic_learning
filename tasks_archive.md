@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-11-30 (Week 49, Day 1) — Score: 18/20
+
+**Task 1 (registration-month cohort + 7-day activation rate):** 8/10 — two real bugs across iterations, both fixed. First pass used an inner JOIN to transactions, silently dropping customers with zero transactions from `customers_registered` entirely (metric became "customers with a transaction" instead of "registered customers"). Second pass switched to LEFT JOIN but still `GROUP BY t.user_id` (the join key, NULL for non-transacting users) instead of `u.id`, collapsing all non-transacting users into one NULL-keyed row that then failed the next join and still disappeared. Fixed by grouping on `u.id` throughout. Final logic correct, but needlessly spread across 3 CTEs/2 LEFT JOINs for what collapses into one LEFT JOIN + subquery — noted as a readability/efficiency improvement, not a correctness issue.
+
+**Task 2 (dominant transaction type per customer, >70% threshold):** 10/10 — correct long-aggregation approach (GROUP BY user_id+type, ORDER BY count DESC) followed by DISTINCT ON (user_id) to pick the dominant type, exactly the pattern this student prefers over pivot-then-unpivot. Volume filter (`>=10` transactions) applied cleanly in the JOIN condition. No issues.
+
 ### Task Archive: 2026-11-27 (Week 48, Day 5) — Score: 29/30
 
 **Task 1 (spending quintile + percentile per customer):** 10/10 — clean two-level aggregation (SUM per user → NTILE + PERCENT_RANK over total_spend). No issues.

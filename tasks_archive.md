@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-12-02 (Week 49, Day 2) — Score: 19/20
+
+**Task 1 (platforms with Junior + Senior pipeline, multi-condition HAVING):** 10/10 — correct `COUNT(*) FILTER (WHERE ...)` twice in SELECT, same expressions repeated in HAVING with AND across two independent aggregate conditions. Clean conditional-aggregation + multi-condition HAVING pattern. No issues.
+
+**Task 2 (frequent + big spenders, dual independent NTILE quartiles):** 9/10 — correct two independent NTILE(4) windows on different metrics, AND condition on both quartile=4. Final `SELECT *` leaked the helper quartile columns instead of trimming to the task's specified output columns (`customer_id, transaction_count, avg_transaction_amount`) — logic correct, output shape not matched.
+
 ### Task Archive: 2026-11-30 (Week 49, Day 1) — Score: 18/20
 
 **Task 1 (registration-month cohort + 7-day activation rate):** 8/10 — two real bugs across iterations, both fixed. First pass used an inner JOIN to transactions, silently dropping customers with zero transactions from `customers_registered` entirely (metric became "customers with a transaction" instead of "registered customers"). Second pass switched to LEFT JOIN but still `GROUP BY t.user_id` (the join key, NULL for non-transacting users) instead of `u.id`, collapsing all non-transacting users into one NULL-keyed row that then failed the next join and still disappeared. Fixed by grouping on `u.id` throughout. Final logic correct, but needlessly spread across 3 CTEs/2 LEFT JOINs for what collapses into one LEFT JOIN + subquery — noted as a readability/efficiency improvement, not a correctness issue.

@@ -1,4 +1,12 @@
 
+### Task Archive: 2026-12-03 (Week 49, Day 3) — Score: 19/20
+
+**Task 1 (last transaction per customer+type, DISTINCT ON multi-column):** 9/10 — correct `DISTINCT ON (user_id, type) ORDER BY user_id, type, created_at DESC` pattern. Unnecessary `GROUP BY` left in with no aggregate function in SELECT — DISTINCT ON already dedupes, the GROUP BY does nothing but add noise.
+
+**Task 2 (city+platform Senior-offer share, HAVING volume cutoff):** 10/10 — clean FILTER-based percentage, HAVING COUNT(*) >= 10 applied correctly. No issues.
+
+**Session note:** student flagged that recent sessions have become too easy for current skill level — SQL on this dataset has plateaued. Agreed to pivot the next phase toward PySpark/BigQuery/DuckDB, restarting PySpark from true basics (session model, mutation vs immutable-return semantics, incremental syntax) per standing guidance, before any real aggregation/Window exercise. Curriculum direction discussion to follow this session.
+
 ### Task Archive: 2026-12-02 (Week 49, Day 2) — Score: 19/20
 
 **Task 1 (platforms with Junior + Senior pipeline, multi-condition HAVING):** 10/10 — correct `COUNT(*) FILTER (WHERE ...)` twice in SELECT, same expressions repeated in HAVING with AND across two independent aggregate conditions. Clean conditional-aggregation + multi-condition HAVING pattern. No issues.

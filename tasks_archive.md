@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-12-04 (Week 49, Day 4) — Score: 20/20 (light session)
+
+**Task 1 (transaction count + avg amount per type):** 10/10 — clean, simple GROUP BY aggregation. No issues.
+
+**Task 2 (peak posting month per platform):** 10/10 — two-level aggregation (count per platform+month) then `DISTINCT ON (platform_name) ORDER BY platform_name, offer_count DESC` to pick the peak month per platform. Clean use of DISTINCT ON for max-per-group instead of window RANK + filter.
+
 ### Task Archive: 2026-12-03 (Week 49, Day 3) — Score: 19/20
 
 **Task 1 (last transaction per customer+type, DISTINCT ON multi-column):** 9/10 — correct `DISTINCT ON (user_id, type) ORDER BY user_id, type, created_at DESC` pattern. Unnecessary `GROUP BY` left in with no aggregate function in SELECT — DISTINCT ON already dedupes, the GROUP BY does nothing but add noise.

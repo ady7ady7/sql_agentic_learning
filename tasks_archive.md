@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-12-07 (Week 50, Day 1) — Score: 18/20 (light session)
+
+**Task 1 (active vs inactive customer count + avg age):** 9/10 — clean, simple GROUP BY aggregation. `avg_age` left unrounded — not a deduction on its own, just worth watching if the raw value comes out with many decimal places.
+
+**Task 2 (monthly transaction totals + YoY comparison via LAG(12)):** 9/10 — correct LAG(total_amount, 12) on pre-aggregated monthly totals, correct YoY % denominator. Missing the final `ORDER BY month` the task specified — logic complete, output unsorted. Left unfixed per student request.
+
 ### Task Archive: 2026-12-04 (Week 49, Day 4) — Score: 20/20 (light session)
 
 **Task 1 (transaction count + avg amount per type):** 10/10 — clean, simple GROUP BY aggregation. No issues.

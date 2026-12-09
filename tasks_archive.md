@@ -1,4 +1,14 @@
 
+### Task Archive: 2026-12-09 (Week 50, Day 2+3) — Score: 30/30 (3 of 4 tasks scored)
+
+**Task 1 (gap irregularity between consecutive transactions, STDDEV):** 10/10 — correct LAG(created_at) + EPOCH-based day diff + STDDEV per customer, HAVING COUNT(*) >= 5. No issues.
+
+**Task 2 (long-break return + sustained post-return activity, 5/5 multi-step):** Skipped per data-aware adaptation — student checked gaps first (STDDEV 0.21 days, zero gaps exceeding even 10 days, let alone the 60-day threshold the task required). Dataset doesn't support this scenario at all; correctly identified before attempting rather than forcing a query onto absent signal. No points assigned, no logic to grade.
+
+**Task 3 (undisclosed-salary share per platform, dirty-data CASE):** 10/10 — clean CASE-based sentinel detection (NULL or 'Undisclosed Salary' literal) + FILTER-based percentage. Functionally equivalent to NULLIF for this scenario.
+
+**Task 4 (dominant transaction weekday per customer, >50% threshold):** 10/10 — long aggregation (GROUP BY user+day_of_week) + DISTINCT ON (user_id) to pick dominant day. First two attempts had the same real bug in different spots: `ORDER BY ... day_of_week DESC` inside the DISTINCT ON CTE sorted by weekday number (picking Saturday/Sunday regardless of volume) instead of by transaction count — first fix was applied to the wrong ORDER BY (the outer, post-LIMIT one, which doesn't affect which day DISTINCT ON selects), second fix correctly targeted the CTE's internal ORDER BY. Good example of needing to trace exactly which ORDER BY governs a DISTINCT ON's row selection vs one that only affects final display order.
+
 ### Task Archive: 2026-12-07 (Week 50, Day 1) — Score: 18/20 (light session)
 
 **Task 1 (active vs inactive customer count + avg age):** 9/10 — clean, simple GROUP BY aggregation. `avg_age` left unrounded — not a deduction on its own, just worth watching if the raw value comes out with many decimal places.

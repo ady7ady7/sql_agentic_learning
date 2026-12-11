@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-12-10 (Week 50, Day 4) — Score: 10/10 (1 of 2 tasks scored)
+
+**Task 1 (rising month-over-month spend trend, last-5-months window):** Skipped per data-aware adaptation — student checked and confirmed no customer in this dataset has transactions spanning more than a single month, so there are zero month-over-month comparisons to make. Task is unanswerable against this data. Worth noting: the attempted query structure (RANK() OVER (PARTITION BY user_id ORDER BY month_ DESC) to grab the last N months per customer) was a correct, reusable pattern for when a dataset with real multi-month history comes up.
+
+**Task 2 (platform+city missing-employment-type share):** 10/10 — clean FILTER-based NULL-share percentage, HAVING COUNT(*) >= 10 volume cutoff. No issues.
+
 ### Task Archive: 2026-12-09 (Week 50, Day 2+3) — Score: 30/30 (3 of 4 tasks scored)
 
 **Task 1 (gap irregularity between consecutive transactions, STDDEV):** 10/10 — correct LAG(created_at) + EPOCH-based day diff + STDDEV per customer, HAVING COUNT(*) >= 5. No issues.

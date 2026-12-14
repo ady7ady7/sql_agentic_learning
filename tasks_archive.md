@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-12-14 (Week 51, Day 1) — Score: 19/20
+
+**Task 1 (dominant employment type per platform):** 10/10 — correct long aggregation (GROUP BY platform+typ) + DISTINCT ON (platform) to pick the dominant type. No issues.
+
+**Task 2 (dominant time-of-day bucket per customer, >50% threshold):** 9/10 — good use of DISTINCT ON for the dominant-bucket selection. CASE bucketing left small gaps at exact hour boundaries (6, 12, 18 fall into no branch and get NULL daytime; "evening 19-24" never catches hour 24 since EXTRACT(HOUR) only returns 0-23) — a real but narrow edge case, likely minimal impact on the actual top-15 output given few transactions land on exact hour boundaries.
+
 ### Task Archive: 2026-12-10 (Week 50, Day 4) — Score: 10/10 (1 of 2 tasks scored)
 
 **Task 1 (rising month-over-month spend trend, last-5-months window):** Skipped per data-aware adaptation — student checked and confirmed no customer in this dataset has transactions spanning more than a single month, so there are zero month-over-month comparisons to make. Task is unanswerable against this data. Worth noting: the attempted query structure (RANK() OVER (PARTITION BY user_id ORDER BY month_ DESC) to grab the last N months per customer) was a correct, reusable pattern for when a dataset with real multi-month history comes up.

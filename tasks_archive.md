@@ -1,4 +1,10 @@
 
+### Task Archive: 2026-12-15 (Week 51, Day 2) — Score: 18/20
+
+**Task 1 (transaction amount distribution by type, incl. median):** 8/10 — correct MIN/MAX/AVG/PERCENTILE_CONT per type. Alias typo (`max_avg` instead of `max_amount`) and `median_amount` left unrounded while `avg_amount` was rounded — inconsistent precision, not a logic issue.
+
+**Task 2 (withdrawal-to-deposit ratio per customer, safe division):** 10/10 — first pass divided raw SUM/SUM without NULLIF, relying on the filtered-out NULL ratio as an incidental (not deliberate) zero-division guard, which the task explicitly asked to handle via NULLIF. Fixed to `SUM(...) / NULLIF(SUM(...), 0)`, the correct safe-division pattern.
+
 ### Task Archive: 2026-12-14 (Week 51, Day 1) — Score: 19/20
 
 **Task 1 (dominant employment type per platform):** 10/10 — correct long aggregation (GROUP BY platform+typ) + DISTINCT ON (platform) to pick the dominant type. No issues.

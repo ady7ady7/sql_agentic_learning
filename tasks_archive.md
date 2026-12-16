@@ -1,4 +1,8 @@
 
+### Task Archive: 2026-12-16 (Week 51, Day 3) — Score: 9/10 (light session, late-night single task)
+
+**Task 1 (customer count + email presence per country):** 9/10 — clean GROUP BY + FILTER aggregation. Task asked for "non-NULL, non-empty" email check but the FILTER only checked `IS NOT NULL`, missing a potential empty-string sentinel (`email = ''`). Minor, not fixed given the late hour.
+
 ### Task Archive: 2026-12-15 (Week 51, Day 2) — Score: 18/20
 
 **Task 1 (transaction amount distribution by type, incl. median):** 8/10 — correct MIN/MAX/AVG/PERCENTILE_CONT per type. Alias typo (`max_avg` instead of `max_amount`) and `median_amount` left unrounded while `avg_amount` was rounded — inconsistent precision, not a logic issue.

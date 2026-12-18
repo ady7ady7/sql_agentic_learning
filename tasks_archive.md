@@ -1,4 +1,18 @@
 
+### Task Archive: 2026-12-18 (Week 51, Day 5) — Score: 17/20 (1 of 3 tasks dropped)
+
+**Task 1 (median + IQR of offer posting dates per seniority):** Dropped — `PERCENTILE_CONT` on a `date`-typed column hit a Postgres type-mismatch error (interpolation needs arithmetic the bare `date` type doesn't support in this context). Agent's task design flaw (wrong column type picked for a percentile exercise), not a student gap — no points assigned either way.
+
+**Task 2 (gap between highest and second-highest transaction per customer):** 8/10 — correct ROW_NUMBER + FILTER pattern (student initially tried a non-existent `MAX(amount, 2)` syntax, redirected to the ROW_NUMBER+FILTER approach). Missing the required `HAVING COUNT(*) >= 5` volume filter, and aliases (`max_amount`/`second_max_amount`) didn't match the task's specified output columns (`highest_amount`/`second_highest_amount`). Logic itself correct.
+
+**Task 3 (highest-amount transaction per month + customer):** 9/10 — correct `DISTINCT ON (month_) ORDER BY month_, amount DESC` pattern. Unnecessary `GROUP BY` left in with no aggregate in SELECT — same recurring stylistic note as a previous session (DISTINCT ON doesn't need a GROUP BY alongside it unless an aggregate is actually being computed).
+
+### Task Archive: 2026-12-17 (Week 51, Day 4) — Score: 17/20
+
+**Task 1 (dominant city per platform, >30% threshold):** 7/10 — correct DISTINCT ON (platform) pattern to find the top city, but missing the required `total_offers` output column, and missing the `> 30%` threshold filter entirely — returned the dominant city for every platform regardless of whether it cleared the 30% bar, which was the actual point of the task.
+
+**Task 2 (pct of transactions above customer's own average):** 10/10 — correct self-referencing baseline comparison: per-user AVG computed in a CTE, then FILTER-based count of transactions exceeding that baseline joined back per customer. Clean.
+
 ### Task Archive: 2026-12-16 (Week 51, Day 3) — Score: 9/10 (light session, late-night single task)
 
 **Task 1 (customer count + email presence per country):** 9/10 — clean GROUP BY + FILTER aggregation. Task asked for "non-NULL, non-empty" email check but the FILTER only checked `IS NOT NULL`, missing a potential empty-string sentinel (`email = ''`). Minor, not fixed given the late hour.
